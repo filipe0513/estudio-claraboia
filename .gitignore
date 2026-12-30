@@ -1,0 +1,17 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências e builds (caso o projeto evolua)
+node_modules/
+dist/
+.env
+.env.*
+
+# Cloudflare / Wrangler
+.wrangler/
