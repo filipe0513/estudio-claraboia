@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estúdio Claraboia</title>
-<meta name="claude:search" content="Protótipo de site de página única para um estúdio de arquitetura, interiores e design. Ao rolar, um feixe de luz entra por uma claraboia num ambiente escuro desenhado em traço e atravessa o dia, revelando o espaço, os serviços e dois projetos com fotos, com botões para falar com o estúdio, até o contato numa seção clara. Visual em grafite, reboco, bordô e dourado fosco, com fonte geométrica de traço fino.">
+<meta name="claude:search" content="Protótipo de site de página única para um estúdio de arquitetura, interiores e design. Ao rolar, um feixe de luz entra por uma claraboia redonda num ambiente em bordô desenhado em traço e atravessa o dia, revelando o espaço, os serviços e projetos com fotos, com botões para falar com o estúdio, até o contato numa seção clara, com endereço e mapa. Visual em bordô, reboco e dourado fosco, com fonte geométrica de traço fino.">
 <style>
 /* ============================================================
    IDENTIDADE VISUAL — Guia Visual Claraboia (2026)
@@ -28,9 +28,10 @@
   --light-dusk:#ae8f5e;   /* tarde: ouro fosco */
 }
 :root{color-scheme:dark}
+/* fundo da marca: bordô (a pedido da Gabi, no lugar do preto) */
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--noite);color:var(--text);font:300 17px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bordo);color:var(--text);font:300 17px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1,h2,h3{font-family:var(--font);font-weight:300;line-height:1.08;margin:0;letter-spacing:-.005em}
 img{display:block;max-width:100%}
@@ -44,6 +45,7 @@ img{display:block;max-width:100%}
 #top nav{display:flex;gap:2px}
 #top nav a{font-size:15px;font-weight:400;text-decoration:none;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 #top nav a:hover,#top nav a:focus-visible{background:rgba(242,241,239,.1)}
+#top.glass{background:color-mix(in srgb,var(--bordo) 55%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 rgba(242,241,239,.08)}
 #top.on-light{color:var(--noite);background:color-mix(in srgb,var(--luz) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #top.on-light .mark .lightv{opacity:0}
 #top.on-light .mark .dark{opacity:1}
@@ -62,20 +64,21 @@ a:focus-visible,button:focus-visible,.gallery:focus-visible{outline:2px solid va
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
 .stage svg{display:block;width:100%;height:100%}
 .chapters{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
-.chapter{min-height:115svh;display:flex;align-items:center;padding:96px 20px}
+.chapter{min-height:100svh;display:flex;align-items:center;padding:96px 20px}
 .wrap{width:100%;max-width:1180px;margin:0 auto}
 
 /* abertura */
-.intro{min-height:100svh;align-items:flex-end;padding-bottom:11svh}
+.intro{min-height:100svh;align-items:center;text-align:center}
+.intro .wrap{display:flex;flex-direction:column;align-items:center}
 .intro .logo{width:clamp(260px,72vw,560px);height:auto;filter:drop-shadow(0 4px 30px rgba(0,0,0,.5))}
 .intro .tag{margin:34px 0 0;font-size:clamp(13px,1.8vw,16px);letter-spacing:.18em;text-transform:uppercase;color:var(--reboco)}
-.intro .btn{display:flex;width:max-content}
-.hint{margin-top:30px;display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.intro .btn{margin-left:0}
+.hint{margin-top:34px;flex-direction:column;display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
 .hint i{width:1px;height:40px;background:linear-gradient(var(--ouro),transparent);animation:drip 2.2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
 
 /* painéis */
-.panel,.services article{background:color-mix(in srgb,var(--noite) 66%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(224,216,203,.1);border-radius:2px}
+.panel,.services article{background:color-mix(in srgb,var(--bordo) 78%,var(--noite) 22%);border:1px solid rgba(224,216,203,.14);border-radius:2px;box-shadow:0 20px 60px rgba(23,23,26,.25)}
 .panel{max-width:540px;padding:28px 26px}
 .word{font-size:clamp(30px,6vw,46px);letter-spacing:.12em;margin-bottom:6px}
 .cls{font-style:italic;color:var(--ouro);margin:0 0 16px;font-size:15px}
@@ -98,15 +101,16 @@ a:focus-visible,button:focus-visible,.gallery:focus-visible{outline:2px solid va
 .count{font-size:14px;color:var(--muted)}
 .soon{color:#ddd6ca;font-size:clamp(18px,2.4vw,22px);max-width:40ch}
 .gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.gallery figure{margin:0;flex:none;scroll-snap-align:start;height:min(62svh,520px);border-radius:2px;overflow:hidden;background:#222}
+.gallery figure{margin:0;flex:none;scroll-snap-align:start;height:min(62svh,520px);border-radius:2px;overflow:hidden;background:rgba(23,23,26,.25)}
 .gallery img{height:100%;width:auto;max-width:none;object-fit:cover}
 .gnav{display:flex;gap:8px;margin-top:10px}
 .gnav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(224,216,203,.3);background:transparent;color:var(--luz);font:inherit;font-size:18px;cursor:pointer}
 .gnav button:hover{border-color:var(--ouro);color:var(--ouro)}
-.yours{height:min(62svh,520px);max-width:420px;background:var(--bordo);border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;padding:28px;color:var(--luz)}
+.yours{min-height:clamp(220px,30svh,300px);gap:28px;max-width:420px;background:var(--luz);border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;padding:28px;color:var(--bordo)}
 .yours img{width:34px;height:auto}
 .yours p{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15}
-.yours .btn{margin:0;background:var(--luz);color:var(--noite)}
+.yours .btn{margin:0;background:var(--bordo);color:var(--luz)}
+.yours .btn:hover{background:var(--noite)}
 
 /* grafismo */
 .pattern{background:var(--luz);height:min(70svh,620px);overflow:hidden}
@@ -122,6 +126,11 @@ a:focus-visible,button:focus-visible,.gallery:focus-visible{outline:2px solid va
 .row a,.row span{font-size:clamp(19px,3vw,26px);overflow-wrap:anywhere}
 .row a{text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:6px;text-decoration-thickness:1px}
 .row a:hover{color:var(--bordo)}
+.map{position:relative;margin-top:40px;border-radius:2px;overflow:hidden;background:var(--reboco);aspect-ratio:16/9;max-height:440px;width:100%}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.15)}
+.maplink{position:absolute;right:12px;bottom:12px;background:var(--bordo);color:var(--luz);text-decoration:none;font-size:15px;font-weight:500;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.maplink:hover{background:var(--noite)}
+@media(max-width:600px){.map{aspect-ratio:4/5}}
 footer{margin-top:72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;font-size:14px;color:#6b655e}
 footer img{width:220px;height:auto}
 
@@ -162,12 +171,19 @@ footer img{width:220px;height:auto}
           <stop id="b1" offset=".55" stop-color="#f2f1ef" stop-opacity=".26"/>
           <stop id="b2" offset="1" stop-color="#f2f1ef" stop-opacity=".07"/>
         </linearGradient>
-        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
-        <filter id="softer" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+        <radialGradient id="patchGrad">
+          <stop id="p0" offset="0" stop-color="#f2f1ef" stop-opacity="1"/>
+          <stop id="p1" offset=".6" stop-color="#f2f1ef" stop-opacity=".55"/>
+          <stop id="p2" offset="1" stop-color="#f2f1ef" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="vignette" cx=".5" cy=".42" r=".75">
+          <stop offset=".45" stop-color="#17171A" stop-opacity="0"/>
+          <stop offset="1" stop-color="#17171A" stop-opacity=".45"/>
+        </radialGradient>
         <clipPath id="beamClip"><polygon id="beamClipPoly"/></clipPath>
       </defs>
 
-      <rect width="1000" height="1000" style="fill:var(--noite)"/>
+      <rect width="1000" height="1000" style="fill:var(--bordo)"/>
 
       <g id="planes" style="fill:var(--reboco)">
         <polygon data-k=".35" points="0,0 1000,0 650,380 350,380"/>
@@ -177,12 +193,16 @@ footer img{width:220px;height:auto}
         <polygon data-k=".7"  points="350,700 650,700 1000,1000 0,1000"/>
       </g>
 
-      <polygon id="sky" points="397,170 603,170 570,290 430,290" fill="#f2f1ef" opacity=".2"/>
+      <rect width="1000" height="1000" fill="url(#vignette)"/>
+
+      <!-- claraboia circular (oval na perspectiva), como a do escritório -->
+      <ellipse id="sky" cx="500" cy="222" rx="90" ry="49" fill="#f2f1ef" opacity="0"/>
 
       <g style="mix-blend-mode:screen">
-        <polygon id="patch" fill="#f2f1ef" filter="url(#soft)" opacity="0"/>
-        <polygon id="beam" fill="url(#beamGrad)" filter="url(#softer)" opacity="0"/>
-        <polygon id="beamCore" fill="url(#beamGrad)" filter="url(#soft)" opacity="0"/>
+        <ellipse id="patch" fill="url(#patchGrad)" opacity="0"/>
+        <polygon id="beamHalo" fill="url(#beamGrad)" opacity="0"/>
+        <polygon id="beam" fill="url(#beamGrad)" opacity="0"/>
+        <polygon id="beamCore" fill="url(#beamGrad)" opacity="0"/>
         <g clip-path="url(#beamClip)" id="dust"></g>
       </g>
 
@@ -190,7 +210,7 @@ footer img{width:220px;height:auto}
         <path pathLength="1" d="M0 0 L350 380 L650 380 L1000 0"/>
         <path pathLength="1" d="M0 1000 L350 700 L650 700 L1000 1000"/>
         <path pathLength="1" d="M350 380 L350 700 M650 380 L650 700"/>
-        <path pathLength="1" d="M397 170 L603 170 L570 290 L430 290 Z"/>
+        <path pathLength="1" d="M400 230 A100 56 0 1 0 600 230 A100 56 0 1 0 400 230 M410 222 A90 49 0 1 0 590 222 A90 49 0 1 0 410 222"/>
         <path pathLength="1" d="M110 404 L110 906 M210 451 L210 820 M110 404 L210 451"/>
         <path pathLength="1" d="M760 520 L760 830 M760 520 L870 470 M870 470 L870 900"/>
         <path pathLength="1" d="M372 790 L628 790 L660 826 L340 826 Z M352 826 L352 872 M648 826 L648 872 M384 790 L384 818 M616 790 L616 818"/>
@@ -261,9 +281,13 @@ footer img{width:220px;height:auto}
     <p class="sub reveal">Conte o que você imagina para o seu espaço, e a gente conversa sobre o projeto.</p>
     <div class="rows reveal">
       <div class="row"><b>WhatsApp</b><a href="https://wa.me/5581992184079" target="_blank" rel="noopener">(81) 99218-4079</a></div>
-      <div class="row"><b>E-mail</b><a href="mailto:estudio.claraboia@gmail.com">estudio.claraboia@gmail.com</a></div>
+      <div class="row"><b>E-mail</b><a href="mailto:gabriela.estudioclaraboia@gmail.com">gabriela.estudioclaraboia@gmail.com</a></div>
       <div class="row"><b>Instagram</b><a href="https://www.instagram.com/estudio.claraboia/" target="_blank" rel="noopener">@estudio.claraboia</a></div>
-      <div class="row"><b>Cidade</b><span>Recife, PE</span></div>
+      <div class="row"><b>Endereço</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340" target="_blank" rel="noopener">Rua Oliveira Goes, 226, Poço, Recife - PE</a></div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Estúdio Claraboia no Google Maps" src="https://www.google.com/maps?q=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340" target="_blank" rel="noopener">Abrir no Google Maps</a>
     </div>
     <footer><img src="img/logo-horizontal-noite.png" alt="Estúdio Claraboia" width="2104" height="579" loading="lazy"><span>© <span id="yr"></span> Estúdio Claraboia · protótipo</span></footer>
   </div>
@@ -275,7 +299,10 @@ footer img{width:220px;height:auto}
   /* ---- Portfólio: cada projeto com suas fotos (pasta img/) ---- */
   const PROJETOS = [
     { titulo: 'Apartamento Cobogó', fotos: ['cobogo-1.webp', 'cobogo-2.webp', 'cobogo-3.webp'] },
-    { titulo: 'Quarto de bebê', fotos: ['quarto-1.webp', 'quarto-2.webp'] }
+    { titulo: 'Quarto de bebê', fotos: ['quarto-1.webp', 'quarto-2.webp'] },
+    { titulo: 'Apartamento Madalena', fotos: ['madalena-1.webp', 'madalena-2.webp', 'madalena-3.webp'] },
+    { titulo: 'Quarto dos cactos', fotos: ['cactos-1.webp', 'cactos-2.webp', 'cactos-3.webp'] },
+    { titulo: 'Quarto com floresta', fotos: ['floresta-1.webp', 'floresta-2.webp'] }
   ];
 
   const box = document.getElementById('projects');
@@ -290,7 +317,7 @@ footer img{width:220px;height:auto}
     </article>`).join('') + `
     <article class="project reveal">
       <div class="ph"><h3>Seu projeto</h3></div>
-      <div class="yours"><img src="img/simbolo-luz.png" alt=""><p>O próximo espaço pode ser o seu.</p><a class="btn" href="https://wa.me/5581992184079?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Entre em contato</a></div>
+      <div class="yours"><img src="img/simbolo-bordo.png" alt=""><p>O próximo espaço pode ser o seu.</p><a class="btn" href="https://wa.me/5581992184079?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Entre em contato</a></div>
     </article>`;
   box.querySelectorAll('.project').forEach((el, i) => {
     if (!PROJETOS[i]) return;
@@ -322,9 +349,9 @@ footer img{width:220px;height:auto}
   const planes = [...document.querySelectorAll('#planes polygon')];
   const lines = [...document.querySelectorAll('#lines path')];
   const sky = document.getElementById('sky');
-  const beam = document.getElementById('beam'), core = document.getElementById('beamCore'), patch = document.getElementById('patch');
+  const beam = document.getElementById('beam'), core = document.getElementById('beamCore'), halo = document.getElementById('beamHalo'), patch = document.getElementById('patch');
   const clipPoly = document.getElementById('beamClipPoly');
-  const stops = ['b0', 'b1', 'b2'].map(id => document.getElementById(id));
+  const stops = ['b0', 'b1', 'b2', 'p0', 'p1', 'p2'].map(id => document.getElementById(id));
 
   const dust = document.getElementById('dust');
   const NS = 'http://www.w3.org/2000/svg';
@@ -344,7 +371,9 @@ footer img{width:220px;height:auto}
     dust.appendChild(c);
   }
 
-  const SKY = [[397, 170], [603, 170], [430, 290], [570, 290]];
+  const ring = (cx, cy, rx, ry, n = 28) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  const SKY = ring(500, 222, 90, 49);
+  const grow = (pts, k) => { const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length; return pts.map(p => [cx + (p[0] - cx) * k, p[1]]); };
   const floorLeft = y => 350 * (1000 - y) / 300;
   const floorX = (y, f) => { const l = floorLeft(y); return l + f * (1000 - 2 * l); };
   const hull = pts => {
@@ -375,35 +404,74 @@ footer img{width:220px;height:auto}
     const lit = I * (.55 + .45 * elev);
     planes.forEach(pl => pl.setAttribute('fill-opacity', (lit * +pl.dataset.k * .32).toFixed(3)));
     sky.setAttribute('fill', rgb(col));
-    sky.setAttribute('opacity', (.18 + .82 * I).toFixed(3));
+    /* o miolo da claraboia só acende depois que o contorno dela é desenhado */
+    const skyDrawn = clamp(drawn * 1.6 - 3 * .07);
+    sky.setAttribute('opacity', (smooth(.55, 1, skyDrawn) * (.3 + .7 * I)).toFixed(3));
 
-    const off = side * (1 - elev) * .55;
-    let f0 = .35 + off - Math.max(0, -off) * .45, f1 = .65 + off + Math.max(0, off) * .45;
-    f0 = clamp(f0, .02, .98); f1 = clamp(f1, .02, .98);
-    const yf = 771 + (1 - elev) * 18, yn = 866 + (1 - elev) * 40;
-    const P = [[floorX(yf, f0), yf], [floorX(yf, f1), yf], [floorX(yn, f1), yn], [floorX(yn, f0), yn]];
-    patch.setAttribute('points', str(P));
-    patch.setAttribute('fill', rgb(col));
-    patch.setAttribute('opacity', (I * (.45 + .4 * elev)).toFixed(3));
+    /* mancha de luz no piso: o círculo projetado, que anda e se alonga com o sol */
+    const off = side * (1 - elev) * .5;
+    const py = 818 + (1 - elev) * 28;
+    const pw = 1000 - 2 * floorLeft(py);
+    const px = clamp(500 + off * pw, floorX(py, .08), floorX(py, .92));
+    const prx = 95 * (1 + Math.abs(off) * 1.3), pry = 44 * (1 + (1 - elev) * .25);
+    patch.setAttribute('cx', px.toFixed(1)); patch.setAttribute('cy', py.toFixed(1));
+    patch.setAttribute('rx', (prx * 1.25).toFixed(1)); patch.setAttribute('ry', (pry * 1.25).toFixed(1));
+    patch.setAttribute('opacity', (I * (.5 + .4 * elev)).toFixed(3));
 
-    const H = str(hull(SKY.concat(P)));
-    beam.setAttribute('points', H); core.setAttribute('points', H); clipPoly.setAttribute('points', H);
-    beam.setAttribute('opacity', (I * .55).toFixed(3));
-    core.setAttribute('opacity', (I * (.35 + .35 * elev)).toFixed(3));
+    const P = ring(px, py, prx, pry);
+    const Hp = hull(SKY.concat(P));
+    const H = str(Hp);
+    beam.setAttribute('points', H); clipPoly.setAttribute('points', H);
+    core.setAttribute('points', str(hull(grow(SKY, .7).concat(grow(P, .7)))));
+    halo.setAttribute('points', str(grow(Hp, 1.18)));
+    beam.setAttribute('opacity', (I * .38).toFixed(3));
+    core.setAttribute('opacity', (I * (.22 + .25 * elev)).toFixed(3));
+    halo.setAttribute('opacity', (I * .16).toFixed(3));
     stops.forEach(s => s.setAttribute('stop-color', rgb(col)));
     dust.style.opacity = I.toFixed(3);
   }
 
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const span = story.offsetHeight - innerHeight;
-      draw(reduce ? .55 : clamp((scrollY - story.offsetTop) / span));
-      header.classList.toggle('on-light', light.some(el => { const r = el.getBoundingClientRect(); return r.top < 60 && r.bottom > 60; }));
-    });
+  /* a luz segue a rolagem com um pouco de inércia: continua deslizando depois que o dedo para */
+  const EASE = .07;
+  let target = 0, cur = null, running = false;
+  const progress = () => reduce ? .55 : clamp((scrollY - story.offsetTop) / (story.offsetHeight - innerHeight));
+  function frame() {
+    cur += (target - cur) * EASE;
+    if (Math.abs(target - cur) < .0004) { cur = target; running = false; } else requestAnimationFrame(frame);
+    draw(cur);
   }
+  function onScroll() {
+    target = progress();
+    if (cur === null || reduce) { cur = target; draw(cur); }
+    else if (!running) { running = true; requestAnimationFrame(frame); }
+    const onLight = light.some(el => { const r = el.getBoundingClientRect(); return r.top < 60 && r.bottom > 60; });
+    header.classList.toggle('on-light', onLight);
+    header.classList.toggle('glass', !onLight && scrollY > 8);
+  }
+  /* atalhos do menu: rolagem própria, mais lenta, que acelera devagar e desliza até parar */
+  let jump = 0;
+  const glide = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const stopJump = () => { jump = 0; };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stopJump, { passive: true }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const el = document.querySelector(a.getAttribute('href'));
+    if (!el) return;
+    e.preventDefault();
+    const from = scrollY, to = Math.max(0, el.getBoundingClientRect().top + scrollY - 64);
+    if (reduce) { scrollTo(0, to); return; }
+    const dur = Math.min(2200, 1100 + Math.abs(to - from) * .25);
+    const id = ++jump, t0 = performance.now();
+    const go = now => {
+      if (id !== jump) return;
+      const t = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + (to - from) * glide(t));
+      if (t < 1) requestAnimationFrame(go);
+    };
+    requestAnimationFrame(go);
+  });
+
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();

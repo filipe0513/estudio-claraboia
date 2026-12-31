@@ -2,7 +2,7 @@
 
 Site de apresentação do Estúdio Claraboia, escritório de arquitetura, interiores e design em Recife - PE.
 
-Página única: ao rolar, um feixe de luz entra pela claraboia e atravessa o dia, mostrando o estúdio, os serviços, dois projetos e o contato.
+Página única: ao rolar, um feixe de luz entra pela claraboia e atravessa o dia, mostrando o estúdio, os serviços, os projetos e o contato.
 
 ## Estrutura
 
@@ -16,7 +16,7 @@ img/         logos, grafismo e fotos dos projetos
 
 - **Identidade visual:** cores e fonte no bloco `:root` no topo do `index.html`.
 - **Projetos:** lista `PROJETOS` no script do `index.html`; as fotos ficam em `img/`.
-- **Contato:** WhatsApp, e-mail e Instagram estão na seção `#contato` e nos botões "Entre em contato".
+- **Contato:** WhatsApp, e-mail, Instagram, endereço e mapa do Google estão na seção `#contato`; os botões "Entre em contato" abrem o WhatsApp.
 
 ## Rodar localmente
 
@@ -38,4 +38,3 @@ O domínio `estudioclaraboia.com` (registrado na GoDaddy) entra depois, em Custo
 ## Pendências
 
 - Parágrafo sobre a Gabi e texto final dos serviços.
-- Portfólio completo (a estrutura já está pronta na lista `PROJETOS`).
