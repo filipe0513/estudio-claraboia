@@ -92,6 +92,14 @@ a:focus-visible,button:focus-visible,.gallery:focus-visible{outline:2px solid va
 .services p{margin:0;color:#ddd6ca}
 .services .head h2{font-size:clamp(32px,6vw,48px);margin:0 0 6px}
 
+.team{display:block}
+.team h2{font-size:clamp(32px,6vw,48px);margin-bottom:28px}
+.crew .member{height:auto;width:min(72vw,300px);background:transparent}
+.crew .member img{width:100%;height:auto;aspect-ratio:640/1138;object-fit:cover;border-radius:2px;display:block}
+.member figcaption{display:flex;flex-direction:column;gap:2px;padding:12px 2px 0}
+.member figcaption b{font-weight:400;font-size:19px}
+.member figcaption span{font-size:15px;color:var(--muted)}
+
 /* projetos */
 .works{display:flex}
 .works h2{font-size:clamp(32px,6vw,48px);margin-bottom:28px}
@@ -123,13 +131,17 @@ a:focus-visible,button:focus-visible,.gallery:focus-visible{outline:2px solid va
 .rows{border-top:1px solid rgba(23,23,26,.14)}
 .row{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:12px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(23,23,26,.14)}
 .row b{font-weight:400;color:#6b655e;font-size:15px}
-.row a,.row span{font-size:clamp(19px,3vw,26px);overflow-wrap:anywhere}
+.row a,.row span{font-size:clamp(16px,3.6vw,26px);overflow-wrap:break-word}
 .row a{text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:6px;text-decoration-thickness:1px}
 .row a:hover{color:var(--bordo)}
 .map{position:relative;margin-top:40px;border-radius:2px;overflow:hidden;background:var(--reboco);aspect-ratio:16/9;max-height:440px;width:100%}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.15)}
-.maplink{position:absolute;right:12px;bottom:12px;background:var(--bordo);color:var(--luz);text-decoration:none;font-size:15px;font-weight:500;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.maplink{margin-top:16px;background:var(--bordo);color:var(--luz);text-decoration:none;font-size:15px;font-weight:500;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .maplink:hover{background:var(--noite)}
+.mapnote{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--bordo);padding:24px}
+.mapnote b{font-weight:400;font-size:clamp(20px,3vw,28px)}
+.mapnote .mapsmall{font-size:14px;color:#6b655e;margin-top:8px}
+.map.nomap iframe{display:none}.map.nomap .mapnote{display:flex}
 @media(max-width:600px){.map{aspect-ratio:4/5}}
 footer{margin-top:72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;font-size:14px;color:#6b655e}
 footer img{width:220px;height:auto}
@@ -150,6 +162,58 @@ footer img{width:220px;height:auto}
   .hint i{animation:none}
 }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "InteriorDesigner",
+ "name": "Estúdio Claraboia",
+ "url": "https://estudio-claraboia.pages.dev/",
+ "telephone": "+55-81-99218-4079",
+ "email": "gabriela.estudioclaraboia@gmail.com",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Rua Oliveira Goes, 226",
+  "addressLocality": "Recife",
+  "addressRegion": "PE",
+  "postalCode": "52061-340",
+  "addressCountry": "BR"
+ },
+ "sameAs": [
+  "https://www.instagram.com/estudio.claraboia/"
+ ],
+ "founder": {
+  "@type": "Person",
+  "name": "Mª Gabriela Ferreira",
+  "jobTitle": "designer de interiores e fundadora"
+ },
+ "employee": [
+  {
+   "@type": "Person",
+   "name": "Mª Gabriela Ferreira",
+   "jobTitle": "designer de interiores e fundadora",
+   "image": "https://estudio-claraboia.pages.dev/img/equipe-gabriela.webp"
+  },
+  {
+   "@type": "Person",
+   "name": "Karlene Lira",
+   "jobTitle": "arquiteta e designer de interiores",
+   "image": "https://estudio-claraboia.pages.dev/img/equipe-karlene.webp"
+  },
+  {
+   "@type": "Person",
+   "name": "Lettícia Tesch",
+   "jobTitle": "arquiteta e urbanista",
+   "image": "https://estudio-claraboia.pages.dev/img/equipe-letticia.webp"
+  },
+  {
+   "@type": "Person",
+   "name": "Ruthnéia Luz",
+   "jobTitle": "designer de interiores",
+   "image": "https://estudio-claraboia.pages.dev/img/equipe-ruthneia.webp"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -158,7 +222,7 @@ footer img{width:220px;height:auto}
     <img class="lightv" src="img/simbolo-luz.png" alt="">
     <img class="dark" src="img/simbolo-noite.png" alt="">
   </a>
-  <nav><a class="opt" href="#sobre">Sobre</a><a class="opt" href="#projetos">Projetos</a><a class="opt" href="#contato">Contato</a><a class="cta" href="https://wa.me/5581992184079?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Entre em contato</a></nav>
+  <nav><a class="opt" href="#sobre">Sobre</a><a class="opt" href="#projetos">Projetos</a><a class="opt" href="#equipe">Quem somos</a><a class="opt" href="#contato">Contato</a><a class="cta" href="https://wa.me/5581992184079?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Entre em contato</a></nav>
 </header>
 
 <main>
@@ -270,6 +334,19 @@ footer img{width:220px;height:auto}
         <div id="projects"></div>
       </div>
     </section>
+
+    <section class="chapter" id="equipe">
+      <div class="wrap team">
+        <h2 class="reveal">Quem somos</h2>
+        <div class="gallery crew reveal" id="crew" tabindex="0" aria-label="Equipe do Estúdio Claraboia">
+            <figure class="member"><img src="img/equipe-gabriela.webp" alt="Foto de Mª Gabriela Ferreira, designer de interiores e fundadora do Estúdio Claraboia, sentada numa cadeira branca, de vestido branco" width="640" height="1138" loading="lazy"><figcaption><b>Mª Gabriela Ferreira</b><span>designer de interiores e fundadora</span></figcaption></figure>
+            <figure class="member"><img src="img/equipe-karlene.webp" alt="Foto de Karlene Lira, arquiteta e designer de interiores do Estúdio Claraboia, sentada, com a mão no queixo, de colete e calça brancos" width="640" height="1138" loading="lazy"><figcaption><b>Karlene Lira</b><span>arquiteta e designer de interiores</span></figcaption></figure>
+            <figure class="member"><img src="img/equipe-letticia.webp" alt="Foto de Lettícia Tesch, arquiteta e urbanista do Estúdio Claraboia, sentada, de blusa e calça brancas" width="640" height="1138" loading="lazy"><figcaption><b>Lettícia Tesch</b><span>arquiteta e urbanista</span></figcaption></figure>
+            <figure class="member"><img src="img/equipe-ruthneia.webp" alt="Foto de Ruthnéia Luz, designer de interiores do Estúdio Claraboia, sentada com o braço apoiado no encosto da cadeira, de camisa branca bordada" width="640" height="1138" loading="lazy"><figcaption><b>Ruthnéia Luz</b><span>designer de interiores</span></figcaption></figure>
+        </div>
+        <div class="gnav"><button type="button" data-c="-1" aria-label="Anterior">←</button><button type="button" data-c="1" aria-label="Próxima">→</button></div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -286,15 +363,17 @@ footer img{width:220px;height:auto}
       <div class="row"><b>Endereço</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340" target="_blank" rel="noopener">Rua Oliveira Goes, 226, Poço, Recife - PE</a></div>
     </div>
     <div class="map reveal">
-      <iframe title="Estúdio Claraboia no Google Maps" src="https://www.google.com/maps?q=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      <iframe title="Estúdio Claraboia no Google Maps" src="https://www.google.com/maps?q=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340&amp;hl=pt-BR&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="mapnote"><b>Rua Oliveira Goes, 226</b><span>Poço da Panela, Recife - PE</span><span class="mapsmall">O mapa aparece no site publicado.</span></div>
     </div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Oliveira+Goes,+226,+Po%C3%A7o,+Recife+-+PE,+52061-340" target="_blank" rel="noopener">Abrir no Google Maps</a>
     <footer><img src="img/logo-horizontal-noite.png" alt="Estúdio Claraboia" width="2104" height="579" loading="lazy"><span>© <span id="yr"></span> Estúdio Claraboia · protótipo</span></footer>
   </div>
 </section>
 </main>
 
 <script>
+(() => { const h = location.hostname; if (!/(^|\.)(estudio-claraboia\.pages\.dev|estudioclaraboia\.com)$/.test(h) && h !== 'localhost') { const go = () => { const m = document.querySelector('.map'); if (m) { m.classList.add('nomap'); m.querySelector('iframe')?.remove(); } }; document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go(); } })();
 {
   /* ---- Portfólio: cada projeto com suas fotos (pasta img/) ---- */
   const PROJETOS = [
@@ -325,6 +404,9 @@ footer img{width:220px;height:auto}
     el.querySelectorAll('img').forEach(img => img.alt = PROJETOS[i].titulo);
   });
   const step = (g, d) => { const s = document.getElementById('g' + g); const f = s.querySelector('figure'); s.scrollBy({ left: d * (f.offsetWidth + 10), behavior: 'smooth' }); };
+  { const crew = document.getElementById('crew'); const cstep = d => { const m = crew.querySelector('.member'); crew.scrollBy({ left: d * (m.offsetWidth + 10), behavior: 'smooth' }); };
+    document.querySelectorAll('button[data-c]').forEach(b => b.addEventListener('click', () => cstep(+b.dataset.c)));
+    crew.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); cstep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); cstep(-1); } }); }
   box.addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (b) step(b.dataset.g, +b.dataset.d); });
   box.addEventListener('keydown', e => { const s = e.target.closest('.gallery'); if (!s) return; if (e.key === 'ArrowRight') { e.preventDefault(); step(s.id.slice(1), 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(s.id.slice(1), -1); } });
 
